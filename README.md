@@ -8,7 +8,7 @@ El proceso completo (decisiones, dudas y un informe por fase) está en [`docs/PR
 
 ## Estado
 
-**Las cinco fases están completas, sin publicar.** Reconocimiento facial real (InsightFace o SFace), modo evaluación, análisis del umbral, modelo de probabilidad calibrada, inicio de sesión con tres roles, gestión de usuarios y personas, auditoría, una landing y todo lo necesario para desplegar: contenedor Docker, `vercel.json`, guía de despliegue y guía de privacidad. **Falta publicarlo**: eso lo haces tú con [`docs/DESPLIEGUE.md`](docs/DESPLIEGUE.md) (no había Docker ni cuentas de Render, Supabase o Vercel donde se desarrolló).
+**Las cinco fases están completas y publicadas.** El estado actual y los pendientes están en [`docs/ESTADO.md`](docs/ESTADO.md). Reconocimiento facial real (InsightFace o SFace), modo evaluación, análisis del umbral, modelo de probabilidad calibrada, inicio de sesión con tres roles, gestión de usuarios y personas, auditoría, una landing y todo lo necesario para desplegar: contenedor Docker, `vercel.json`, guía de despliegue y guía de privacidad. La publicación se hace con [`docs/DESPLIEGUE.md`](docs/DESPLIEGUE.md).
 
 > **Léelo antes de usarlo**
 >
@@ -20,7 +20,7 @@ El proceso completo (decisiones, dudas y un informe por fase) está en [`docs/PR
 > - **El texto de consentimiento es provisional** (`v0-provisional`) y no es asesoría legal.
 > - **Cerrar sesión no invalida el token en el servidor** hasta que venza (60 minutos) o se cambie la contraseña.
 > - **Los límites de peticiones y el bloqueo por intentos viven en la memoria de un proceso.**
-> - **Probado contra un PostgreSQL 17 real** (PGlite) pero **no** contra Supabase, y sin publicar. Ver la sección de despliegue.
+> - **Probado contra un PostgreSQL 17 real** (PGlite) pero **no** hay pruebas automáticas contra Supabase.
 
 ## Carpetas
 
@@ -28,7 +28,7 @@ El proceso completo (decisiones, dudas y un informe por fase) está en [`docs/PR
 |---|---|
 | [`frontend/`](frontend/README.md) | React 19, Vite, TypeScript y Tailwind CSS. Landing, inicio de sesión y 10 páginas según el rol: Dashboard, Registro, Reconocimiento (con modo evaluación), Personas, Probabilidades (análisis del umbral), Entrenamiento ML, Historial, Usuarios, Auditoría y Mi cuenta. Se publica en Vercel (`vercel.json`) |
 | [`backend/`](backend/README.md) | FastAPI, SQLAlchemy, Alembic y scikit-learn. Inicio de sesión (JWT, argon2id), 3 roles, usuarios, auditoría, límites y el reconocimiento. `Dockerfile` para el contenedor |
-| [`docs/`](docs/PROCESO.md) | `PROCESO.md` (registro vivo), `DESPLIEGUE.md` (Vercel, contenedor, Supabase y GitHub), `PRIVACIDAD.md` y `PRUEBA_MANUAL.md` (cámara real, roles y sitio publicado) |
+| [`docs/`](docs/PROCESO.md) | `ESTADO.md` (estado actual), `PROCESO.md` (reglas, contrato y plan), `proceso/` (decisiones, dudas e informes), `DESPLIEGUE.md` (Vercel, contenedor, Supabase y GitHub), `PRIVACIDAD.md` y `PRUEBA_MANUAL.md` (cámara real, roles y sitio publicado) |
 | `docker-compose.yml` | La API con un PostgreSQL 16, para probar en tu máquina lo mismo que se publica |
 
 ## Roles
